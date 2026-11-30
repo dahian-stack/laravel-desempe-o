@@ -1,0 +1,7 @@
+info:
+  name: Portal de cliente
+  type: folder
+  seq: 6
+
+request:
+  auth: inherit

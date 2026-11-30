@@ -1,0 +1,18 @@
+info:
+  name: intento - dashboard
+  type: http
+  seq: 3
+
+http:
+  method: GET
+  url: "{{baseUrl}}/dashboard/resumen"
+  auth:
+    type: bearer
+    token: "{{token_cliente}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

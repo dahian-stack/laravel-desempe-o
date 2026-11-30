@@ -1,0 +1,34 @@
+info:
+  name: Login con Bruno
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseUrl}}/login"
+  body:
+    type: json
+    data: |-
+      {
+          "email": "kdzapata17@gmail.com",
+          "password": "mediapro",
+          "device_name": "Bruno"
+      }
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const data = res.getBody();
+
+        if (res.getStatus() === 200 && data.token) {
+          bru.setVar("token_admin", data.token);
+          console.log("Token guardado correctamente.");
+        }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

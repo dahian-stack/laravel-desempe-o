@@ -369,3 +369,165 @@ https://github.com/dahian-stack/laravel-desempe-o
 
 **Karol Zapata**  
 Proyecto académico: MEDIAPRO – ImagenesCreativas.
+
+
+## 12. API REST – MEDIAPRO
+
+### 12.1. Descripción
+
+MEDIAPRO incorpora una API REST versionada (v1), desarrollada con Laravel, que permite consultar y gestionar información del sistema y facilita su futura integración con aplicaciones móviles.
+
+La API utiliza autenticación mediante Laravel Sanctum y autorización basada en roles.
+
+### 12.2. URL base
+
+**Producción:**
+
+`https://imagenescreativas.online/api/v1`
+
+**Local:**
+
+`http://127.0.0.1:8000/api/v1`
+
+### 12.3. Autenticación mediante Sanctum
+
+Los endpoints protegidos requieren un token Bearer generado al iniciar sesión.
+
+**Inicio de sesión**
+
+`POST /login`
+
+Ejemplo de solicitud:
+
+```json
+{
+    "email": "correo@ejemplo.com",
+    "password": "contraseña"
+}
+```
+
+La respuesta proporciona un token de acceso que debe utilizarse en las siguientes solicitudes.
+
+**Uso del token**
+
+En Bruno, configurar el encabezado:
+
+`Authorization: Bearer TU_TOKEN`
+
+**Consultar usuario autenticado**
+
+`GET /me`
+
+**Cerrar sesión**
+
+`POST /logout`
+
+Al cerrar sesión, el token utilizado queda revocado.
+
+### 12.4. Endpoints disponibles
+
+| Método | Ruta | Acceso |
+|---|---|---|
+| POST | `/login` | Público |
+| GET | `/me` | Autenticado |
+| POST | `/logout` | Autenticado |
+| GET | `/producciones` | Administrador |
+| POST | `/producciones` | Administrador |
+| GET | `/producciones/{id}` | Administrador |
+| PUT/PATCH | `/producciones/{id}` | Administrador |
+| DELETE | `/producciones/{id}` | Administrador |
+| GET | `/clientes` | Administrador |
+| POST | `/clientes` | Administrador |
+| GET | `/clientes/{id}` | Administrador |
+| PUT/PATCH | `/clientes/{id}` | Administrador |
+| DELETE | `/clientes/{id}` | Administrador |
+| GET | `/planes-rodaje` | Administrador |
+| POST | `/planes-rodaje` | Administrador |
+| GET | `/planes-rodaje/{id}` | Administrador |
+| PUT/PATCH | `/planes-rodaje/{id}` | Administrador |
+| DELETE | `/planes-rodaje/{id}` | Administrador |
+| GET | `/mis-producciones` | Cliente |
+| GET | `/mis-producciones/{id}` | Cliente |
+| GET | `/dashboard/resumen` | Administrador |
+| GET | `/departamentos` | Público |
+
+Los endpoints de consulta de producciones, clientes y planes de rodaje incluyen funcionalidades de filtrado y paginación.
+
+### 12.5. Integración con APIs públicas
+
+**API Colombia**
+
+Se integró el servicio de API Colombia mediante la clase `ApiColombiaService`, que permite consultar información de los departamentos del país.
+
+- Endpoint interno: `GET /departamentos`.
+- Consumo del servicio externo mediante HTTP.
+- Configuración de tiempo de espera y reintentos.
+- Almacenamiento temporal en caché.
+- Registro de errores mediante el sistema de logs.
+- Respuesta controlada cuando el servicio externo no está disponible.
+
+**Open-Meteo**
+
+Se realizaron pruebas de consumo de los servicios meteorológicos de Open-Meteo mediante Bruno, incluyendo consultas por coordenadas.
+
+Esta API se exploró en la colección de pruebas; no forma parte de la integración interna de Laravel.
+
+### 12.6. Seguridad y validaciones
+
+La API incorpora las siguientes medidas:
+
+- Autenticación mediante Laravel Sanctum.
+- Protección de rutas con middleware `auth:sanctum`.
+- Autorización mediante roles de administrador y cliente.
+- Validación de datos mediante Form Requests.
+- Transformación de respuestas mediante API Resources.
+- Limitación de solicitudes para proteger endpoints sensibles.
+- Control de acceso a las producciones asociadas al cliente autenticado.
+- Manejo controlado de errores HTTP.
+
+Entre las respuestas de error contempladas se encuentran:
+
+| Código | Significado |
+|---|---|
+| 401 | Usuario no autenticado o token inválido. |
+| 403 | Usuario sin permisos para acceder al recurso. |
+| 404 | Recurso no encontrado o no disponible para el usuario. |
+| 422 | Error de validación de datos. |
+| 429 | Límite de solicitudes excedido. |
+| 503 | Servicio externo temporalmente no disponible. |
+
+### 12.7. Documentación de la API
+
+La documentación interactiva se genera mediante Laravel Scramble.
+
+**Documentación:**
+
+`https://imagenescreativas.online/docs/api`
+
+La documentación permite consultar los endpoints, métodos HTTP, parámetros, estructuras de respuesta y requisitos de autenticación.
+
+### 12.8. Pruebas con Bruno
+
+Se utilizó Bruno para realizar las pruebas de la API.
+
+La colección se encuentra en el directorio:
+
+`bruno/Mediapro`
+
+Incluye pruebas organizadas en las siguientes categorías:
+
+- Autenticación.
+- Producciones.
+- Clientes.
+- Planes de rodaje.
+- Portal de cliente.
+- Dashboard administrativo.
+- Servicios externos.
+- APIs públicas.
+
+Los entornos de Bruno permiten configurar las direcciones local y de producción, así como las variables utilizadas para la autenticación.
+
+### 12.9. Futuras integraciones
+
+La API REST constituye la base para una futura aplicación móvil de MEDIAPRO, permitiendo reutilizar los servicios y la lógica de negocio del sistema sin depender directamente de las vistas web.
+

@@ -37,4 +37,11 @@ return [
     'backup' => [
         'token' => env('BACKUP_TOKEN'),
     ],
+
+    'api_colombia' => [
+    'url' => env(
+        'API_COLOMBIA_URL',
+        'https://api-colombia.com/api/v1/Department'
+    ),
+    ],
 ];

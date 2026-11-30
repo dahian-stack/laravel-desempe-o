@@ -1,0 +1,22 @@
+info:
+  name: Listar producciones
+  type: http
+  seq: 13
+
+http:
+  method: GET
+  url: "{{baseUrl}}/producciones?buscar=Horizonte"
+  params:
+    - name: buscar
+      value: Horizonte
+      type: query
+  auth:
+    type: bearer
+    token: "{{token_admin}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
