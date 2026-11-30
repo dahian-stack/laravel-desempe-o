@@ -10,36 +10,38 @@ use App\Http\Controllers\Api\V1\DepartamentoController;
 use App\Http\Controllers\Api\V1\DashboardController;
 
 Route::prefix('v1')->group(function () {
+
+    // Ruta de bienvenida (pública)
     Route::get('/', function () {
-    return response()->json([
-        'success' => true,
-        'message' => 'API MEDIAPRO funcionando correctamente',
-        'version' => '1.0.0',
-        'endpoints' => [
-            'departamentos' => '/api/v1/departamentos',
-            'login' => '/api/v1/login',
-            'producciones' => '/api/v1/producciones',
-            'clientes' => '/api/v1/clientes',
-            'planes_rodaje' => '/api/v1/planes-rodaje',
-        ],
-    ]);
-})->name('api.v1.index');
+        return response()->json([
+            'success' => true,
+            'message' => 'API MEDIAPRO funcionando correctamente',
+            'version' => '1.0.0',
+            'endpoints' => [
+                'departamentos' => '/api/v1/departamentos',
+                'login' => '/api/v1/login',
+                'producciones' => '/api/v1/producciones',
+                'clientes' => '/api/v1/clientes',
+                'planes_rodaje' => '/api/v1/planes-rodaje',
+            ],
+        ]);
+    })->name('api.v1.index');
 
-
-    // API pública de departamentos
-    Route::get('/departamentos', [DepartamentoController::class, 'index'])
-        ->name('api.v1.departamentos.index');
-
-    // Autenticación
+    // Autenticación (única ruta pública, con límite estricto)
     Route::post('/login', [AuthController::class, 'login'])
         ->middleware('throttle:5,1');
 
+    // Todo lo demás requiere token
     Route::middleware('auth:sanctum')->group(function () {
 
         Route::post('/logout', [AuthController::class, 'logout']);
         Route::get('/me', [AuthController::class, 'me']);
 
-        // Clientes
+        // API pública integrada (API Colombia), ahora protegida con token
+        Route::get('/departamentos', [DepartamentoController::class, 'index'])
+            ->name('api.v1.departamentos.index');
+
+        // Rutas solo para clientes
         Route::middleware('role:cliente')->group(function () {
 
             Route::get('/mis-producciones', [
@@ -52,7 +54,7 @@ Route::prefix('v1')->group(function () {
 
         });
 
-        // Administradores
+        // Rutas solo para administradores
         Route::middleware('role:admin')->group(function () {
 
             Route::apiResource(
@@ -77,12 +79,7 @@ Route::prefix('v1')->group(function () {
                 'destroy' => 'api.v1.producciones.destroy',
             ]);
 
-            Route::get('/dashboard/resumen', 
-            [DashboardController::class,'resumen']
-            )->name(
-                'api.v1.dashboard.resumen');
-            });
-
+            // Antes estaba fuera de este grupo
             Route::apiResource(
                 'clientes',
                 ClienteController::class
@@ -94,7 +91,10 @@ Route::prefix('v1')->group(function () {
                 'destroy' => 'api.v1.clientes.destroy',
             ]);
 
-            
+            Route::get('/dashboard/resumen', [DashboardController::class, 'resumen'])
+                ->name('api.v1.dashboard.resumen');
+
+        });
 
     });
 
