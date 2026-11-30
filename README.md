@@ -4,6 +4,30 @@ Contraseña = mediapro
 
 Link video explicacion de producto laravel-> https://drive.google.com/file/d/1t5PW7A6ttkycMuxv_pzJWcFniW-gRZG8/view?usp=drivesdk
 
+
+## API y documentación en producción
+
+**Estado de la implementación:**
+- API REST funcionando en producción.
+- Documentación de Scramble accesible en producción.
+- Se incluyen credenciales de prueba para cada rol implementado.
+
+**URL de la API:**  
+https://imagenescreativas.online/api/v1
+
+**URL de la documentación:**  
+https://imagenescreativas.online/docs/api
+
+**Usuarios y contraseñas de prueba:**
+
+- **Administrador**
+  - Usuario: kdzapata17@gmail.com
+  - Contraseña: mediapro
+
+- **Cliente**
+  - Usuario: yuki.susuya8@gmail.com
+  - Contraseña: Guz9gUpZ!DPiX.b
+
 # MEDIAPRO – Sistema de gestión audiovisual
 
 **Estudiante:** Karol Zapata  
