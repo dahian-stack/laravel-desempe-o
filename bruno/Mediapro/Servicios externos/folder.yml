@@ -1,0 +1,7 @@
+info:
+  name: Servicios externos
+  type: folder
+  seq: 7
+
+request:
+  auth: inherit

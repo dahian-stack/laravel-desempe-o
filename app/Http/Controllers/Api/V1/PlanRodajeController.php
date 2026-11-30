@@ -8,41 +8,41 @@ use App\Http\Requests\Api\V1\UpdatePlanRodajeRequest;
 use App\Http\Resources\Api\V1\PlanRodajeResource;
 use App\Models\PlanRodaje;
 use Illuminate\Http\Request;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 class PlanRodajeController extends Controller
 {
+    use AuthorizesRequests;
+
     /**
      * Listar planes de rodaje con filtros y paginación.
      */
     public function index(Request $request)
     {
+        $this->authorize('viewAny', PlanRodaje::class);
+
         $query = PlanRodaje::with([
             'produccion',
             'localizacion',
             'personal',
         ]);
 
-        // Filtrar por producción.
         if ($request->filled('ID_produccion')) {
             $query->where('ID_produccion', $request->ID_produccion);
         }
 
-        // Filtrar por localización.
         if ($request->filled('ID_localizacion')) {
             $query->where('ID_localizacion', $request->ID_localizacion);
         }
 
-        // Filtrar por personal.
         if ($request->filled('ID_personal')) {
             $query->where('ID_personal', $request->ID_personal);
         }
 
-        // Filtrar por fecha.
         if ($request->filled('Fecha')) {
             $query->whereDate('Fecha', $request->Fecha);
         }
 
-        // Ordenar y paginar.
         $planes = $query
             ->orderBy('ID_plan', 'desc')
             ->paginate(10)
@@ -56,6 +56,8 @@ class PlanRodajeController extends Controller
      */
     public function store(StorePlanRodajeRequest $request)
     {
+        $this->authorize('create', PlanRodaje::class);
+
         $plan = PlanRodaje::create($request->validated());
 
         $plan->load([
@@ -80,6 +82,8 @@ class PlanRodajeController extends Controller
             'personal',
         ])->findOrFail($id);
 
+        $this->authorize('view', $plan);
+
         return new PlanRodajeResource($plan);
     }
 
@@ -89,6 +93,8 @@ class PlanRodajeController extends Controller
     public function update(UpdatePlanRodajeRequest $request, string $id)
     {
         $plan = PlanRodaje::findOrFail($id);
+
+        $this->authorize('update', $plan);
 
         $plan->update($request->validated());
 
@@ -107,6 +113,8 @@ class PlanRodajeController extends Controller
     public function destroy(string $id)
     {
         $plan = PlanRodaje::findOrFail($id);
+
+        $this->authorize('delete', $plan);
 
         $plan->delete();
 

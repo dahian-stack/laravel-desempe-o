@@ -8,14 +8,19 @@ use App\Http\Requests\Api\V1\UpdateProduccionRequest;
 use App\Http\Resources\Api\V1\ProduccionResource;
 use App\Models\Produccion;
 use Illuminate\Http\Request;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 class ProduccionController extends Controller
 {
+    use AuthorizesRequests;
+
     /**
      * Listar producciones con paginación y filtros.
      */
     public function index(Request $request)
     {
+        $this->authorize('viewAny', Produccion::class);
+
         $query = Produccion::with('cliente')
             ->orderBy('ID_produccion', 'desc');
 
@@ -50,6 +55,8 @@ class ProduccionController extends Controller
             'planesRodaje.personal',
         ])->findOrFail($id);
 
+        $this->authorize('view', $produccion);
+
         return new ProduccionResource($produccion);
     }
 
@@ -58,6 +65,8 @@ class ProduccionController extends Controller
      */
     public function store(StoreProduccionRequest $request)
     {
+        $this->authorize('create', Produccion::class);
+
         $produccion = Produccion::create($request->validated());
 
         $produccion->load('cliente');
@@ -79,6 +88,8 @@ class ProduccionController extends Controller
     ) {
         $produccion = Produccion::findOrFail($id);
 
+        $this->authorize('update', $produccion);
+
         $produccion->update($request->validated());
 
         $produccion->load('cliente');
@@ -95,6 +106,8 @@ class ProduccionController extends Controller
     public function destroy($id)
     {
         $produccion = Produccion::findOrFail($id);
+
+        $this->authorize('delete', $produccion);
 
         $produccion->delete();
 

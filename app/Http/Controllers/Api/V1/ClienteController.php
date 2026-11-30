@@ -8,17 +8,21 @@ use App\Http\Requests\Api\V1\UpdateClienteRequest;
 use App\Http\Resources\Api\V1\ClienteResource;
 use App\Models\Cliente;
 use Illuminate\Http\Request;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 class ClienteController extends Controller
 {
+    use AuthorizesRequests;
+
     /**
      * Listar clientes con filtros y paginación.
      */
     public function index(Request $request)
     {
+        $this->authorize('viewAny', Cliente::class);
+
         $query = Cliente::query();
 
-        // Buscar por nombre.
         if ($request->filled('buscar')) {
             $query->where(
                 'Nombre',
@@ -27,12 +31,10 @@ class ClienteController extends Controller
             );
         }
 
-        // Filtrar por tipo.
         if ($request->filled('Tipo')) {
             $query->where('Tipo', $request->Tipo);
         }
 
-        // Filtrar por contacto.
         if ($request->filled('Contacto')) {
             $query->where(
                 'Contacto',
@@ -41,7 +43,6 @@ class ClienteController extends Controller
             );
         }
 
-        // Contar producciones relacionadas.
         $clientes = $query
             ->withCount('producciones')
             ->orderBy('ID_cliente', 'desc')
@@ -56,6 +57,8 @@ class ClienteController extends Controller
      */
     public function store(StoreClienteRequest $request)
     {
+        $this->authorize('create', Cliente::class);
+
         $cliente = Cliente::create($request->validated());
 
         return (new ClienteResource($cliente))
@@ -72,6 +75,8 @@ class ClienteController extends Controller
             ->withCount('producciones')
             ->findOrFail($id);
 
+        $this->authorize('view', $cliente);
+
         return new ClienteResource($cliente);
     }
 
@@ -81,6 +86,8 @@ class ClienteController extends Controller
     public function update(UpdateClienteRequest $request, string $id)
     {
         $cliente = Cliente::findOrFail($id);
+
+        $this->authorize('update', $cliente);
 
         $cliente->update($request->validated());
 
@@ -96,6 +103,8 @@ class ClienteController extends Controller
     public function destroy(string $id)
     {
         $cliente = Cliente::findOrFail($id);
+
+        $this->authorize('delete', $cliente);
 
         $cliente->delete();
 
