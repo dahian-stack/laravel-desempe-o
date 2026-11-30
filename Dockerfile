@@ -63,5 +63,5 @@ RUN chown -R www-data:www-data storage bootstrap/cache
 # Puerto de Render
 EXPOSE 10000
 
-# Iniciar Laravel usando el puerto asignado por Render
-CMD ["sh", "-c", "php artisan serve --host=0.0.0.0 --port=${PORT:-10000}"]
+# Ejecutar migraciones e iniciar Laravel usando el puerto asignado por Render
+CMD ["sh", "-c", "php artisan migrate --force && php artisan serve --host=0.0.0.0 --port=${PORT:-10000}"]
