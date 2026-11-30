@@ -10,6 +10,21 @@ use App\Http\Controllers\Api\V1\DepartamentoController;
 use App\Http\Controllers\Api\V1\DashboardController;
 
 Route::prefix('v1')->group(function () {
+    Route::get('/', function () {
+    return response()->json([
+        'success' => true,
+        'message' => 'API MEDIAPRO funcionando correctamente',
+        'version' => '1.0.0',
+        'endpoints' => [
+            'departamentos' => '/api/v1/departamentos',
+            'login' => '/api/v1/login',
+            'producciones' => '/api/v1/producciones',
+            'clientes' => '/api/v1/clientes',
+            'planes_rodaje' => '/api/v1/planes-rodaje',
+        ],
+    ]);
+})->name('api.v1.index');
+
 
     // API pública de departamentos
     Route::get('/departamentos', [DepartamentoController::class, 'index'])
