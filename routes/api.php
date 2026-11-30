@@ -1,0 +1,86 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\ProduccionController;
+use App\Http\Controllers\Api\V1\MisProduccionesController;
+use App\Http\Controllers\Api\V1\PlanRodajeController;
+use App\Http\Controllers\Api\V1\ClienteController;
+use App\Http\Controllers\Api\V1\DepartamentoController;
+use App\Http\Controllers\Api\V1\DashboardController;
+
+Route::prefix('v1')->group(function () {
+
+    // API pública de departamentos
+    Route::get('/departamentos', [DepartamentoController::class, 'index'])
+        ->name('api.v1.departamentos.index');
+
+    // Autenticación
+    Route::post('/login', [AuthController::class, 'login'])
+        ->middleware('throttle:5,1');
+
+    Route::middleware('auth:sanctum')->group(function () {
+
+        Route::post('/logout', [AuthController::class, 'logout']);
+        Route::get('/me', [AuthController::class, 'me']);
+
+        // Clientes
+        Route::middleware('role:cliente')->group(function () {
+
+            Route::get('/mis-producciones', [
+                MisProduccionesController::class, 'index'
+            ]);
+
+            Route::get('/mis-producciones/{id}', [
+                MisProduccionesController::class, 'show'
+            ]);
+
+        });
+
+        // Administradores
+        Route::middleware('role:admin')->group(function () {
+
+            Route::apiResource(
+                'planes-rodaje',
+                PlanRodajeController::class
+            )->names([
+                'index' => 'api.v1.planes-rodaje.index',
+                'store' => 'api.v1.planes-rodaje.store',
+                'show' => 'api.v1.planes-rodaje.show',
+                'update' => 'api.v1.planes-rodaje.update',
+                'destroy' => 'api.v1.planes-rodaje.destroy',
+            ]);
+
+            Route::apiResource(
+                'producciones',
+                ProduccionController::class
+            )->names([
+                'index' => 'api.v1.producciones.index',
+                'store' => 'api.v1.producciones.store',
+                'show' => 'api.v1.producciones.show',
+                'update' => 'api.v1.producciones.update',
+                'destroy' => 'api.v1.producciones.destroy',
+            ]);
+
+            Route::get('/dashboard/resumen', 
+            [DashboardController::class,'resumen']
+            )->name(
+                'api.v1.dashboard.resumen');
+            });
+
+            Route::apiResource(
+                'clientes',
+                ClienteController::class
+            )->names([
+                'index' => 'api.v1.clientes.index',
+                'store' => 'api.v1.clientes.store',
+                'show' => 'api.v1.clientes.show',
+                'update' => 'api.v1.clientes.update',
+                'destroy' => 'api.v1.clientes.destroy',
+            ]);
+
+            
+
+    });
+
+});
