@@ -4,6 +4,8 @@ Contraseña = mediapro
 
 Link video explicacion de producto laravel-> https://drive.google.com/file/d/1t5PW7A6ttkycMuxv_pzJWcFniW-gRZG8/view?usp=drivesdk
 
+Link video explicación Móvil conocimientos -> https://drive.google.com/file/d/1SET6mN4p-XKcP-sW-sxddfuU1L1DWB0Z/view?usp=drivesdk
+
 
 ## API y documentación en producción
 
@@ -26,7 +28,7 @@ https://imagenescreativas.online/docs/api
 
 - **Cliente**
   - Usuario: yuki.susuya8@gmail.com
-  - Contraseña: Guz9gUpZ!DPiX.b
+  - Contraseña: holaaaaaa
 
 # MEDIAPRO – Sistema de gestión audiovisual
 
