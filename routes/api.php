@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\V1\PlanRodajeController;
 use App\Http\Controllers\Api\V1\ClienteController;
 use App\Http\Controllers\Api\V1\DepartamentoController;
 use App\Http\Controllers\Api\V1\DashboardController;
+use App\Http\Controllers\Api\V1\EscenaController;
 
 Route::prefix('v1')->group(function () {
 
@@ -29,6 +30,10 @@ Route::prefix('v1')->group(function () {
 
     // Autenticación (única ruta pública, con límite estricto)
     Route::post('/login', [AuthController::class, 'login'])
+        ->middleware('throttle:5,1');
+        
+    // Registro de nuevos clientes (pública, con límite estricto)
+    Route::post('/register', [AuthController::class, 'register'])
         ->middleware('throttle:5,1');
 
     // Todo lo demás requiere token
@@ -78,6 +83,18 @@ Route::prefix('v1')->group(function () {
                 'update' => 'api.v1.producciones.update',
                 'destroy' => 'api.v1.producciones.destroy',
             ]);
+            
+            Route::apiResource(
+                'escenas', 
+                EscenaController::class
+            )->names([
+                'index' => 'api.v1.escenas.index',
+                'store' => 'api.v1.escenas.store',
+                'show' => 'api.v1.escenas.show',
+                'update' => 'api.v1.escenas.update',
+                'destroy' => 'api.v1.escenas.destroy',
+            ]);
+
 
             // Antes estaba fuera de este grupo
             Route::apiResource(

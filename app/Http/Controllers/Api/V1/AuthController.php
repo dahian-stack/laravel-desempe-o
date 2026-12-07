@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rules;
 use Illuminate\Validation\ValidationException;
 
 class AuthController extends Controller
@@ -44,6 +45,54 @@ class AuthController extends Controller
         ], 200);
     }
 
+    /**
+     * Registrar un nuevo usuario (rol cliente) y generar su token de acceso.
+     */
+    public function register(Request $request)
+    {
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:100'],
+            'email' => ['required', 'string', 'lowercase', 'email', 'max:100', 'unique:' . User::class],
+            'password' => ['required', 'confirmed', Rules\Password::defaults()],
+            'accept_terms' => ['accepted'],
+            'device_name' => ['required', 'string', 'max:255'],
+        ], [
+            'accept_terms.accepted' => 'Debes aceptar los Términos de Servicio y la Política de Privacidad para crear tu cuenta.',
+        ]);
+
+        $user = User::create([
+            'name' => $data['name'],
+            'email' => $data['email'],
+            'password' => Hash::make($data['password']),
+        ]);
+
+        // La aceptación se registra desde el servidor, igual que en el registro web.
+        $user->terms_accepted_at = now();
+        $user->privacy_policy_version = '1.0';
+        $user->terms_version = '1.0';
+        $user->role = 'cliente';
+        $user->save();
+
+        $user->cliente()->create([
+            'Nombre' => $data['name'],
+            'Tipo' => 'Individual',
+            'Contacto' => $data['email'],
+        ]);
+
+        $token = $user->createToken($data['device_name'])->plainTextToken;
+
+        return response()->json([
+            'message' => 'Cuenta creada correctamente.',
+            'token' => $token,
+            'token_type' => 'Bearer',
+            'user' => [
+                'id' => $user->id,
+                'name' => $user->name,
+                'email' => $user->email,
+                'role' => $user->role,
+            ],
+        ], 201);
+    }
 
     /**
      * Cerrar sesión y revocar el token actual.
