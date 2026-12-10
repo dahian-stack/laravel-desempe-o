@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\V1\ClienteController;
 use App\Http\Controllers\Api\V1\DepartamentoController;
 use App\Http\Controllers\Api\V1\DashboardController;
 use App\Http\Controllers\Api\V1\EscenaController;
+use App\Http\Controllers\Api\V1\ReporteController;
 
 Route::prefix('v1')->group(function () {
 
@@ -24,6 +25,8 @@ Route::prefix('v1')->group(function () {
                 'producciones' => '/api/v1/producciones',
                 'clientes' => '/api/v1/clientes',
                 'planes_rodaje' => '/api/v1/planes-rodaje',
+                'reporte_excel' => '/api/v1/reportes/producciones/excel',
+                'reporte_pdf' => '/api/v1/reportes/producciones/pdf',
             ],
         ]);
     })->name('api.v1.index');
@@ -31,7 +34,7 @@ Route::prefix('v1')->group(function () {
     // Autenticación (única ruta pública, con límite estricto)
     Route::post('/login', [AuthController::class, 'login'])
         ->middleware('throttle:5,1');
-        
+
     // Registro de nuevos clientes (pública, con límite estricto)
     Route::post('/register', [AuthController::class, 'register'])
         ->middleware('throttle:5,1');
@@ -83,9 +86,9 @@ Route::prefix('v1')->group(function () {
                 'update' => 'api.v1.producciones.update',
                 'destroy' => 'api.v1.producciones.destroy',
             ]);
-            
+
             Route::apiResource(
-                'escenas', 
+                'escenas',
                 EscenaController::class
             )->names([
                 'index' => 'api.v1.escenas.index',
@@ -111,8 +114,18 @@ Route::prefix('v1')->group(function () {
             Route::get('/dashboard/resumen', [DashboardController::class, 'resumen'])
                 ->name('api.v1.dashboard.resumen');
 
+            // Reportes exportables con filtros (Excel y PDF)
+            Route::get('/reportes/producciones/excel', [ReporteController::class, 'excel'])
+                ->name('api.v1.reportes.producciones.excel');
+
+            Route::get('/reportes/producciones/pdf', [ReporteController::class, 'pdf'])
+                ->name('api.v1.reportes.producciones.pdf');
+
         });
 
     });
 
 });
+
+// API v2: se registra aparte y no modifica ninguna ruta de la v1.
+require __DIR__ . '/v2.php';
