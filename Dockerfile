@@ -25,7 +25,8 @@ RUN apk add --no-cache \
     libxml2-dev \
     freetype-dev \
     libjpeg-turbo-dev \
-    libpng-dev
+    libpng-dev \
+    libzip-dev
 
 # Configurar GD
 RUN docker-php-ext-configure gd --with-freetype --with-jpeg
@@ -37,7 +38,8 @@ RUN docker-php-ext-install \
     bcmath \
     opcache \
     xml \
-    gd
+    gd \
+    zip
 
 # Instalar Composer
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
