@@ -12,7 +12,12 @@ RUN npm ci
 
 COPY . .
 
-RUN npm run build
+RUN apk add --no-cache \
+    oniguruma-dev \
+    libxml2-dev \
+    freetype-dev \
+    libjpeg-turbo-dev \
+    libpng-dev
 
 
 # ==========================================
@@ -29,7 +34,9 @@ RUN docker-php-ext-install \
     pdo_mysql \
     bcmath \
     opcache \
-    xml
+    xml \
+    gd
+
 
 # Instalar Composer
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
