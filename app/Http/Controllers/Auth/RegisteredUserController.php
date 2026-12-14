@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
+use Illuminate\Support\Facades\Schema;
 
 class RegisteredUserController extends Controller
 {
@@ -31,6 +32,8 @@ class RegisteredUserController extends Controller
             'accept_terms.accepted' => 'Debes aceptar los Términos de Servicio y la Política de Privacidad para crear tu cuenta.',
         ]);
 
+
+
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
@@ -44,11 +47,13 @@ class RegisteredUserController extends Controller
         $user->role = 'cliente';
         $user->save();
 
-        $user->cliente()->create([
-            'Nombre' => $request->name,
-            'Tipo' => 'Individual',
-            'Contacto' => $request->email,
-        ]);
+        if (Schema::hasTable('cliente')) {
+            $user->cliente()->create([
+                'Nombre' => $request->name,
+                'Tipo' => 'Individual',
+                'Contacto' => $request->email,
+                ]);
+}
 
         event(new Registered($user));
         Auth::login($user);

@@ -14,9 +14,9 @@ class StoreClienteRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'Nombre' => 'required|string|max:100',
-            'Tipo' => 'nullable|string|max:50',
-            'Contacto' => 'nullable|string|max:100',
+'Nombre' => ['required','string','max:100'],
+            'Tipo' => ['nullable','string','max:50'],
+            'Contacto' => ['nullable','string','max:100'],
         ];
     }
 }

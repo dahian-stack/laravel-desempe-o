@@ -95,6 +95,37 @@ Route::prefix('v1')->group(function () {
                 'destroy' => 'api.v1.escenas.destroy',
             ]);
 
+            Route::apiResource('personal', \App\Http\Controllers\Api\V1\PersonalController::class
+            )->names([
+                'index' => 'api.v1.personal.index', 
+                'store' => 'api.v1.personal.store', 
+                'show' => 'api.v1.personal.show',
+                'update' => 'api.v1.personal.update', 
+                'destroy' => 'api.v1.personal.destroy',
+            ]);
+            
+
+            Route::apiResource(
+                'equipos-tecnicos', \App\Http\Controllers\Api\V1\EquipoTecnicoController::class
+            )->names([
+                'index' => 'api.v1.equipos-tecnicos.index', 
+                'store' => 'api.v1.equipos-tecnicos.store', 
+                'show' => 'api.v1.equipos-tecnicos.show',
+                'update' => 'api.v1.equipos-tecnicos.update', 
+                'destroy' => 'api.v1.equipos-tecnicos.destroy'
+            ]);
+            
+            Route::apiResource(
+            'localizaciones', \App\Http\Controllers\Api\V1\LocalizacionController::class
+            )->names([
+                'index' => 'api.v1.localizaciones.index', 
+                'store' => 'api.v1.localizaciones.store', 
+                'show' => 'api.v1.localizaciones.show',
+                'update' => 'api.v1.localizaciones.update', 
+                'destroy' => 'api.v1.localizaciones.destroy',
+            ]);
+
+
 
             // Antes estaba fuera de este grupo
             Route::apiResource(
@@ -116,3 +147,5 @@ Route::prefix('v1')->group(function () {
     });
 
 });
+// Registrar la API v2 sin modificar las rutas ni contratos de v1.
+require __DIR__ . '/api/v2.php';
