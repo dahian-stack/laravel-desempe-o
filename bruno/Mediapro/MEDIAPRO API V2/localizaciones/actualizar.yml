@@ -1,0 +1,32 @@
+info:
+  name: actualizar
+  type: http
+  seq: 3
+
+http:
+  method: PUT
+  url: "{{baseURLv2}}/localizaciones/11"
+  headers:
+    - name: Accept
+      value: application/json
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "Estado": "En mantenimiento",
+        "Costo": 950000,
+        "Permisos": "Renovación de permiso pendiente",
+        "Accesibilidad": "Acceso principal habilitado"
+      }
+  auth:
+    type: bearer
+    token: "{{token_admin}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

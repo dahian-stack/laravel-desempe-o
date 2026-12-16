@@ -1,0 +1,20 @@
+info:
+  name: Reportes producciones excel
+  type: http
+  seq: 14
+
+http:
+  method: GET
+  url: "{{baseURLv2}}/reportes/producciones/excel"
+  headers:
+    - name: Accept
+      value: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+    - name: Authorization
+      value: Bearer {{token_admin}}
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

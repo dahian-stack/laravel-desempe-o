@@ -1,0 +1,38 @@
+info:
+  name: Agregar
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseUrl}}/equipos-tecnicos"
+  headers:
+    - name: Accept
+      value: application/json
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "Categoria": "Cámara",
+        "Modelo": "Sony FX3",
+        "Caracteristicas": "Cámara cinematográfica 4K",
+        "Fecha_adquisicion": "2026-01-15",
+        "Valor": 18000000,
+        "Estado": "Bueno",
+        "Disponibilidad": "Disponible",
+        "Seguro": "Vigente",
+        "Proximo_mantenimiento": "2027-01-15",
+        "Estado_mantenimiento": "Al día"
+      }
+  auth:
+    type: bearer
+    token: "{{token_admin}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

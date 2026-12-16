@@ -1,0 +1,40 @@
+info:
+  name: agregar localizacion
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseURLv2}}/localizaciones"
+  headers:
+    - name: Accept
+      value: application/json
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "Nombre": "Estudio Creativo Central",
+        "Direccion": "Calle 45 # 20-30",
+        "Coordenadas": "6.2442,-75.5812",
+        "Tipo": "Estudio",
+        "Propietario": "MEDIAPRO",
+        "Caracteristicas": "Estudio audiovisual con iluminación profesional",
+        "Permisos": "Permiso de grabación vigente",
+        "Estado": "Disponible",
+        "Costo": 850000,
+        "Limitaciones": "Horario hasta las 10 PM",
+        "Facilidades": "Parqueadero y camerinos",
+        "Accesibilidad": "Acceso para personas con movilidad reducida"
+      }
+  auth:
+    type: bearer
+    token: "{{token_admin}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

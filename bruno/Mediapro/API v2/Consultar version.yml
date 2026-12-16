@@ -1,8 +1,0 @@
-meta:
-  name: Consultar versión API v2
-  type: http
-  seq: 1
-http:
-  method: GET
-  url: "{{baseUrl}}/api/v2"
-  auth: inherit

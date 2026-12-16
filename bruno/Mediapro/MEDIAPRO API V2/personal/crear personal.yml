@@ -1,0 +1,36 @@
+info:
+  name: crear personal
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseURLv2}}/personal"
+  headers:
+    - name: Accept
+      value: application/json
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "Nombres": "Laura",
+        "Apellidos": "Martínez",
+        "Especialidad": "Dirección de fotografía",
+        "Experiencia": "5 años de experiencia audiovisual",
+        "Portafolio": "https://ejemplo.com/portafolio",
+        "Disponibilidad": "Disponible",
+        "Tarifa": 2500000,
+        "Contacto": "laura@example.com"
+      }
+  auth:
+    type: bearer
+    token: "{{token_admin}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

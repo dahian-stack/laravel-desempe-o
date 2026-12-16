@@ -1,0 +1,37 @@
+info:
+  name: Agregar plan
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseUrl}}/planes-rodaje"
+  headers:
+    - name: Accept
+      value: application/json
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "ID_produccion": 1,
+        "ID_localizacion": 1,
+        "ID_personal": null,
+        "Fecha": "2026-12-20",
+        "Hora_inicio": "08:00",
+        "Hora_fin": "17:00",
+        "Eficiencia": "Alta",
+        "Requerimientos": "Cámara, iluminación y sonido",
+        "Plan_contingencia": "Equipo de respaldo disponible"
+      }
+  auth:
+    type: bearer
+    token: "{{token_admin}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

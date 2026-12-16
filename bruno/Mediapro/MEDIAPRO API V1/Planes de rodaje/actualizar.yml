@@ -1,0 +1,28 @@
+info:
+  name: actualizar
+  type: http
+  seq: 6
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/planes-rodaje/14"
+  headers:
+    - name: Accept
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "Eficiencia": "Media",
+        "Requerimientos": "Cámara, iluminación, sonido y estabilizador"
+      }
+  auth:
+    type: bearer
+    token: "{{token_admin}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

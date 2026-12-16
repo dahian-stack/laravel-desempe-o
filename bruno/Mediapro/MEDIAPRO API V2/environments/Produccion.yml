@@ -1,0 +1,14 @@
+name: Produccion
+variables:
+  - name: baseUrl
+    value: https://imagenescreativas.online/api/v1
+    description: ""
+  - name: token_admin
+    value: ""
+    description: ""
+  - name: token_cliente
+    value: ""
+    description: ""
+  - name: baseURLv2
+    value: https://imagenescreativas.online/api/v2
+    description: ""

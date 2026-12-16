@@ -1,0 +1,31 @@
+info:
+  name: actualizar
+  type: http
+  seq: 3
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/personal/11"
+  headers:
+    - name: Accept
+      value: application/json
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "Especialidad": "Dirección de fotografía y cinematografía",
+        "Disponibilidad": "Ocupada",
+        "Tarifa": 3000000
+      }
+  auth:
+    type: bearer
+    token: "{{token_admin}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

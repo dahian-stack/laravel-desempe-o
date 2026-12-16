@@ -1,0 +1,33 @@
+info:
+  name: Editar plan
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/planes-rodaje/60013"
+  body:
+    type: json
+    data: |
+      
+      {
+        "ID_produccion": 7,
+        "ID_localizacion": 1,
+        "ID_personal": 7,
+        "Fecha": "2026-12-06",
+        "Hora_inicio": "09:00",
+        "Hora_fin": "13:00",
+        "Eficiencia": "Media",
+        "Requerimientos": "Cámara",
+        "Plan_contingencia": "Holaaaaaa"
+      }
+  auth:
+    type: bearer
+    token: "{{token_admin}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

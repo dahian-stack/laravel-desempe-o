@@ -1,0 +1,11 @@
+name: Local v2
+variables:
+  - name: baseURL
+    value: http://127.0.0.1:8000/api/v2
+    description: ""
+  - name: token_admin
+    value: ""
+    description: ""
+  - name: token_cliente
+    value: ""
+    description: ""
